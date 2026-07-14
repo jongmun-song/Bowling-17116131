@@ -46,3 +46,13 @@ TEST(GameTest, PerfectGame) {
     }
     EXPECT_EQ(game.score(), 300);
 }
+
+TEST(GameTest, AllSpearsScoreOneFifty) {
+    Game game;
+    for (int i = 0; i < 10; ++i) {
+        game.roll(5);
+        game.roll(5);  // spare every frame
+    }
+    game.roll(5);  // 10th-frame bonus roll
+    EXPECT_EQ(game.score(), 150);
+}
