@@ -1,0 +1,20 @@
+# Visual Studio / MSBuild artifacts
+.vs/
+Debug/
+Release/
+x64/
+x86/
+bowling/
+*.obj
+*.pdb
+*.ilk
+*.log
+
+# NuGet restored packages (restored via packages.config)
+packages/
+
+# Per-user VS settings
+*.vcxproj.user
+
+# Secrets - contains a live token, must never be committed
+.mcp.json
