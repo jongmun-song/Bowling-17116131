@@ -47,6 +47,19 @@ TEST(GameTest, PerfectGame) {
     EXPECT_EQ(game.score(), 300);
 }
 
+TEST(GameTest, TwoStrikesInARowNotAtEnd) {
+    Game game;
+    game.roll(10);  // frame 1: strike
+    game.roll(10);  // frame 2: strike
+    game.roll(3);
+    game.roll(4);   // frame 3: open, 7
+    for (int i = 0; i < 14; ++i) {
+        game.roll(0);  // frames 4-10, all gutters
+    }
+    // frame1 = 10+10+3 = 23, frame2 = 10+3+4 = 17, frame3 = 3+4 = 7
+    EXPECT_EQ(game.score(), 47);
+}
+
 TEST(GameTest, AllSpearsScoreOneFifty) {
     Game game;
     for (int i = 0; i < 10; ++i) {
