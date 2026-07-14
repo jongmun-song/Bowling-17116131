@@ -80,3 +80,14 @@ TEST(GameTest, SpareInTenthFrame) {
     game.roll(3);  // bonus roll
     EXPECT_EQ(game.score(), 13);
 }
+
+TEST(GameTest, StrikeInTenthFrame) {
+    Game game;
+    for (int i = 0; i < 18; ++i) {
+        game.roll(0);  // frames 1-9, all gutters
+    }
+    game.roll(10);  // 10th frame: strike
+    game.roll(3);
+    game.roll(4);    // two bonus rolls
+    EXPECT_EQ(game.score(), 17);
+}
